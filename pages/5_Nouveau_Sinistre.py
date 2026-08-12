@@ -44,34 +44,42 @@ else:
 clients_df  = st.session_state.clients
 contrats_df = st.session_state.contrats
 
-with st.form("form_sinistre", clear_on_submit=False):
-    st.markdown("### 1. Identification du client et du contrat")
-    c1, c2 = st.columns(2)
-    with c1:
-        client_id = st.selectbox(
-            "Client *",
-            clients_df["id"],
-            format_func=lambda x: f"{x} — {clients_df[clients_df['id']==x].iloc[0]['nom']}",
+# ── Sélection Client / Contrat HORS FORMULAIRE ─────────────────────
+# Important : à l'intérieur d'un st.form, Streamlit ne relance le script
+# qu'au clic sur le bouton submit. Si le selectbox Contrat était dans le
+# form, il ne se mettait donc pas à jour immédiatement quand on changeait
+# de client. En le sortant du form, le changement de client déclenche un
+# rerun instantané et la liste des contrats se filtre correctement.
+st.markdown("### 1. Identification du client et du contrat")
+c1, c2 = st.columns(2)
+with c1:
+    client_id = st.selectbox(
+        "Client *",
+        clients_df["id"],
+        format_func=lambda x: f"{x} — {clients_df[clients_df['id']==x].iloc[0]['nom']}",
+        key="sinistre_client_id",
+    )
+with c2:
+    # Filtre les contrats du client selectionne EN TEMPS REEL depuis session_state
+    contrats_client = st.session_state.contrats[
+        st.session_state.contrats["client_id"] == client_id
+    ]
+    if contrats_client.empty:
+        st.warning("Ce client n'a pas de contrat.")
+        contrat_id = ""
+    else:
+        contrat_id = st.selectbox(
+            "Contrat *",
+            contrats_client["id"].tolist(),
+            format_func=lambda x: (
+                f"{x} — "
+                f"{contrats_client[contrats_client['id']==x].iloc[0]['marque']} "
+                f"({contrats_client[contrats_client['id']==x].iloc[0]['immatriculation']})"
+            ),
+            key="sinistre_contrat_id",
         )
-    with c2:
-        # Filtre les contrats du client selectionne EN TEMPS REEL depuis session_state
-        contrats_client = st.session_state.contrats[
-            st.session_state.contrats["client_id"] == client_id
-        ]
-        if contrats_client.empty:
-            st.warning("Ce client n'a pas de contrat.")
-            contrat_id = ""
-        else:
-            contrat_id = st.selectbox(
-                "Contrat *",
-                contrats_client["id"].tolist(),
-                format_func=lambda x: (
-                    f"{x} — "
-                    f"{contrats_client[contrats_client['id']==x].iloc[0]['marque']} "
-                    f"({contrats_client[contrats_client['id']==x].iloc[0]['immatriculation']})"
-                ),
-            )
 
+with st.form("form_sinistre", clear_on_submit=False):
     st.markdown("### 2. Circonstances du sinistre")
     c1, c2, c3 = st.columns(3)
     with c1:
