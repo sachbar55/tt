@@ -1,13 +1,14 @@
-<<<<<<< HEAD
-# 🚗 AtlantaSanad Assurance — Plateforme de gestion
+#  AtlantaSanad Assurance — Plateforme de gestion
 
 Application web Streamlit multi-pages pour la gestion d'assurance automobile avec module de détection de fraude par IA.
 
 Développée dans le cadre d'un Projet de Fin d'Études — Promotion 2025/2026.
+Lien  d'application  :  https://atlanta-dev.streamlit.app/
 
+lien git :  https://github.com/sachbar55/tt.git
 ---
 
-## 📁 Structure du projet
+##  Structure du projet
 
 ```
 atlantasanad/
@@ -46,7 +47,7 @@ atlantasanad/
 
 ---
 
-## 🚀 Installation et lancement
+##  Installation et lancement
 
 ### 1. Prérequis
 ```bash
@@ -81,7 +82,7 @@ streamlit run app.py
 
 ---
 
-## 🔐 Comptes de démonstration
+##  Comptes de démonstration
 
 | Identifiant    | Mot de passe | Rôle                    | Accès                                  |
 |----------------|--------------|-------------------------|----------------------------------------|
@@ -94,17 +95,15 @@ Les identifiants sont dans `.streamlit/secrets.toml` (modifiable librement).
 
 ---
 
-## 🧪 Lancer les tests
+##  Lancer les tests
 ```bash
 python -m pytest tests/ -v
 ```
 
 ---
 
-## 📌 Notes
+##  Notes
 - Les données affichées sont des données de démonstration en mémoire (session Streamlit).
 - En production, remplacer `utils/data_loader.py` par des appels à une vraie base de données.
 - Le fichier `.streamlit/secrets.toml` est exclu du `.gitignore` pour la démo mais **ne doit jamais être commité** en production.
-=======
-# atlanta
->>>>>>> 95e83c1 (Initial commit)
+
